@@ -1,5 +1,5 @@
 # Monitoring study, phase 4: eICU-CRD 2.0 mapping to the MIMIC hourly schema (mon/eicu_extract.py).
-# Built from the aggregate dictionary survey (mon/eicu_explore.py, job 26975757, 2026-11-12).
+# Built from the aggregate dictionary survey (mon/eicu_explore.py).
 # Ranges match config/mon/items_mimic.yaml. Offsets are minutes from unit admission; hour bin
 # h holds [h, h+1) hours after unit admission, as in MIMIC.
 

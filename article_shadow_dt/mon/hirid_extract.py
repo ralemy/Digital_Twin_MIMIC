@@ -1,4 +1,4 @@
-"""Phase 4b: HiRID 1.1.1 extraction into the MIMIC monitoring schema (plan decision log, 2026-11-28).
+"""Phase 4b: HiRID 1.1.1 extraction into the MIMIC monitoring schema (docs/summary.md, step 10).
 
 Writes, in a separate private work directory (default $SCRATCH/mon-work-hirid, mode 700):
 - cache/cohort.parquet, cache/hourly.parquet: the same columns as mon/extract.py and

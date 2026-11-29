@@ -1,4 +1,4 @@
-"""Phase 4 sensitivity analyses on eICU-CRD 2.0 (frozen MIMIC models; requested by the study team, 2026-11-12).
+"""Phase 4 sensitivity analyses on eICU-CRD 2.0 (frozen MIMIC models).
 
 S1 (outcome without escalation): the composite without vasopressor escalation, i.e. the first of
    new vasopressor, new invasive ventilation, new RRT (not ESRD) or ICU death. Escalation needs

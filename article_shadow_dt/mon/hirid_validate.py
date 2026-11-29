@@ -1,4 +1,4 @@
-"""Phase 4b: external validation on HiRID 1.1.1 of the frozen MIMIC detectors (plan decision log, 2026-11-29).
+"""Phase 4b: external validation on HiRID 1.1.1 of the frozen MIMIC detectors (docs/summary.md, step 10).
 
 Same detectors, models and threshold policies as mon/eicu_validate.py (nothing refitted; scores from
 mon.eicu_sensitivity.frozen_scores, metrics from mon.eicu_sensitivity.analyse):

@@ -1,4 +1,4 @@
-"""Aggregate curve data for manuscript figures (requested by the study team, 2026-11-13).
+"""Aggregate curve data for manuscript figures.
 
 Already-reported analyses, re-expressed as curves; no new model and no new tuning.
 - MIMIC-IV test: v1 residual scores from <work>/scores, comparators, and the frozen EWS (the

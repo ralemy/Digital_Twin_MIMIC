@@ -1,5 +1,5 @@
 # Monitoring study, phase 4b: HiRID 1.1.1 mapping to the MIMIC hourly schema (mon/hirid_extract.py).
-# Built from the aggregate survey (mon/hirid_explore.py, job 28973402, 2026-11-28) and the HiRID
+# Built from the aggregate survey (mon/hirid_explore.py) and the HiRID
 # documentation (hirid.intensivecare.ai, "Structure of the published data": observation status bit 2 =
 # invalidated; pharma recordstatus bits 2 = invalidated, 4 = start, 8 = record, 32 = notified but not
 # administered, 256 = stop; discharge_status = ICU discharge status). Ranges match items_mimic.yaml.

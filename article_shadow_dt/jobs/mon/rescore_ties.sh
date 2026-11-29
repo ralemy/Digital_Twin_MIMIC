@@ -2,7 +2,7 @@
 # =============================================================================
 # Monitoring study, plan v3 part 3 (deviation D2): re-score the v1 results with tie-breaking for
 # integer scores, and freeze the supervised EWS for external validation (mon/rescore_ties.py).
-# Reads the test split (approved by the study team, 2026-11-12). CPU only.
+# Reads the test split. CPU only.
 #
 # Step 1 checks the script end to end on a synthetic cohort in $SLURM_TMPDIR; step 2 runs on MIMIC-IV.
 # Aggregate results: $SCRATCH/mon-work/results/<run>/results.{json,md}. Optional argument: run name.

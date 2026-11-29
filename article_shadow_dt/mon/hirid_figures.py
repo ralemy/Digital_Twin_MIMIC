@@ -1,4 +1,4 @@
-"""HiRID 1.1.1 figure data and Table 1 (2026-11-29). Post-freeze, analysis only.
+"""HiRID 1.1.1 figure data and Table 1. Post-freeze, analysis only.
 
 Re-expresses the reported HiRID validation (mon/hirid_validate.py, run mon_hirid_v1) as the same
 aggregate curve files that mon/figure_data.py writes for MIMIC and eICU, plus a Table 1 column built
@@ -9,7 +9,7 @@ Outputs (aggregate only; counts 1-10 shown as "<11"):
 - <figure out-dir>/hirid/{roc,pr,budget_curve,lead_time,calibration}.csv + check.json
 - <hirid work>/results/<run>/table1_hirid.{json,md}
 check.json lists the point estimates next to the values in results.json of the validation run.
---part subgroups (post hoc, added 2026-11-29 at the study team's request): detectors by sex, age band and admission proxy
+--part subgroups (post hoc): detectors by sex, age band and admission proxy
 (non-surgical vs surgical APACHE group), as the eICU subgroups in mon/manuscript_extras.py (rate-matched
 thresholds set on all HiRID stays, applied within subgroups; no unit family, one ICU)
 -> <hirid work>/results/<run>/subgroups_hirid.{json,md}.
@@ -57,7 +57,7 @@ def subgroup_part(D, out, cohort, meta, cfg, a, resd, pb) -> None:
     thr = {det: evaluate.threshold_for_budget(Dj[det], "score", pb, cfg) for det in DETS}
     groups = run_subgroups(D, Dj, {}, thr, out, cohort, "first_careunit", meta, cfg, a.bootstrap_auc)
     sg = {"run": a.run, "generated": time.strftime("%Y-%m-%d %H:%M"), "freeze_tag": FREEZE_TAG,
-          "note": "post hoc (added 2026-11-29); admission=emergency/urgent is the non-surgical APACHE group proxy; "
+          "note": "post hoc; admission=emergency/urgent is the non-surgical APACHE group proxy; "
                   "no unit family (one ICU)",
           "hirid_primary_check": metrics(D, Dj, {}, thr, out, cfg),
           "hirid_subgroups": {k: v for k, v in groups.items() if not k.startswith("unit=")}}

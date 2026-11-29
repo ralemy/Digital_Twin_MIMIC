@@ -1,4 +1,4 @@
-"""Analyses still needed for the manuscript (approved by the study team, 2026-11-13).
+"""Analyses still needed for the manuscript.
 
 Pre-specified in docs/summary.md but not yet reported (MIMIC-IV test split):
 - temporal check: results by anchor_year_group (section 4.3);

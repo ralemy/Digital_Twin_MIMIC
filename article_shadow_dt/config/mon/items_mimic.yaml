@@ -1,5 +1,5 @@
 # Monitoring study: MIMIC-IV 3.1 item definitions (docs/summary.md).
-# Item IDs were checked against icu/d_items and hosp/d_labitems on 2026-11-11.
+# Item IDs were checked against icu/d_items and hosp/d_labitems.
 # Ranges are plausible ranges; raw values outside them are dropped as charting artefacts
 # (taken from the dissertation's 19-variable panel where it had one).
 #
