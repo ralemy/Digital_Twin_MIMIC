@@ -1,0 +1,33 @@
+{
+  "mae_mean_of_L1_L3": {
+    "full_pipeline": {
+      "heart_rate": 9.25,
+      "resp_rate": 3.47,
+      "spo2": 1.8,
+      "map": 8.73,
+      "lactate": 0.63
+    },
+    "single_model_llm": {
+      "heart_rate": 9.62,
+      "resp_rate": 3.52,
+      "spo2": 1.85,
+      "map": 8.89,
+      "lactate": 0.73
+    },
+    "lstm": {
+      "heart_rate": 9.36,
+      "resp_rate": 3.48,
+      "spo2": 1.83,
+      "map": 8.72,
+      "lactate": 0.71
+    }
+  },
+  "units": {
+    "heart_rate": "beats/min",
+    "resp_rate": "breaths/min",
+    "spo2": "%",
+    "map": "mmHg",
+    "lactate": "mmol/L"
+  },
+  "note": "sMAPE differences of Table 6 are the pooled differences of Table 5 (planning step)."
+}

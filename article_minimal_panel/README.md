@@ -46,7 +46,7 @@ aggregates only: no stay identifiers and no per-patient values.
   `requirements.txt`). `make_figure.py` also needs matplotlib: `pip install matplotlib` in that
   environment.
 
-Use the repository at the commit cited in the article. Configurations changed between runs, and each
+Use the main branch of this repository. Configurations changed between runs, and each
 run's config file records the settings it used.
 
 ## 2. Run the experiment (eight runs)

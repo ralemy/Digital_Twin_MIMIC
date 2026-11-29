@@ -1,0 +1,192 @@
+run	cluster	step	job	config	hours	source
+_misc	rorqual	download	22468268			
+_misc	fir	download	62882436			
+_misc	fir	download	62923088			
+_misc	fir	prep2-models	63682969			
+_misc	trillium	probe-output	1033530	config/config_alliance_lean_tuned.yaml	0.061	sacct
+_misc	trillium	probe-output	1033643	config/config_alliance_lean_tuned.yaml	0.038	sacct
+_misc	trillium	probe-output	1033722	config/config_alliance_lean_tuned.yaml	0.654	sacct
+_misc	trillium	probe-output	1034050	config/config_alliance_lean_tuned.yaml	0.177	sacct
+_misc	fir	probe-output	63731032	tuned_configs/fir_full_tune/config_alliance_full.yaml	0.05	lastlog
+_misc	fir	probe-output	63731322	tuned_configs/fir_full_tune/config_alliance_full.yaml	0.403	finish
+_misc	fir	probe-output	63817672	tuned_configs/fir_full_v2/config_alliance_full.yaml	0.406	finish
+_misc	rorqual	smoke	22466040		0.032	finish
+_misc	nibi	smoke	23704838		0.011	finish
+_misc	fir	smoke	62882176			
+_unnamed_lean	nibi	bench-ollama	23198298	config/config_nibi_lean.yaml	0.701	finish
+_unnamed_lean	nibi	download	23132176			
+_unnamed_lean	rorqual	prep2-models	22466394			
+_unnamed_lean	rorqual	prep2-models	22466563			
+_unnamed_lean	rorqual	prep2-models	22468367			
+_unnamed_lean	rorqual	prep2-models	22468511			
+_unnamed_lean	rorqual	prep2-models	22470636			
+_unnamed_lean	rorqual	prep2-models	22471076			
+_unnamed_lean	rorqual	prep2-models	22475694			
+_unnamed_lean	rorqual	prep2-models	22476157			
+_unnamed_lean	rorqual	prep2-models	22482107			
+_unnamed_lean	rorqual	prep2-models	22482187			
+_unnamed_lean	rorqual	prep2-models	22487283			
+_unnamed_lean	rorqual	prep2-models	22487674			
+_unnamed_lean	nibi	prep2-models	23132444			
+_unnamed_lean	nibi	prep2-models	23201849			
+_unnamed_lean	nibi	smoke	23138000		0.013	finish
+_unnamed_lean	trillium	step1-resolve	1031302		0.002	sacct
+_unnamed_lean	nibi	step1-resolve	23138952		0.002	finish
+_unnamed_lean	trillium	step2-extract	1031314		0.046	sacct
+_unnamed_lean	nibi	step2-extract	23139063		0.035	finish
+_unnamed_lean	trillium	step3-experiment	1035684		8.003	sacct
+_unnamed_lean	trillium	step3-experiment	1035685		4.559	sacct
+_unnamed_lean	nibi	step3-experiment	23139792			
+_unnamed_lean	nibi	step3-experiment	23141406		0.456	lastlog
+_unnamed_lean	nibi	step3-experiment	23143356		2.549	lastlog
+_unnamed_lean	nibi	step3-experiment	23150580		7.941	lastlog
+_unnamed_lean	nibi	step3-experiment	23150606		2.829	finish
+_unnamed_lean	trillium	step3b-tune	1031346	config/config_alliance_lean.yaml	0.649	sacct
+_unnamed_lean	trillium	step3b-tune	1031517	config/config_alliance_lean.yaml	2.393	sacct
+_unnamed_lean	nibi	step3b-tune	23206117	config/config_nibi_lean.yaml	0.584	lastlog
+_unnamed_lean	nibi	step3b-tune	23222825	config/config_alliance_lean.yaml	3.182	finish
+_unnamed_lean	trillium	step3c-calibrate	1032529		0.0	sacct
+_unnamed_lean	trillium	step3c-calibrate	1032583		0.0	sacct
+_unnamed_lean	trillium	step3c-calibrate	1032638	config/config_alliance_lean_tuned.yaml	2.475	sacct
+_unnamed_lean	trillium	step3c-calibrate	1034088	config/config_alliance_lean_tuned.yaml	0.012	sacct
+_unnamed_lean	trillium	step3c-calibrate	1034089	config/config_alliance_lean_tuned.yaml	0.009	sacct
+_unnamed_lean	trillium	step3c-calibrate	1034109	config/config_alliance_lean_tuned.yaml	4.732	sacct
+_unnamed_lean	trillium	step3c-calibrate	1034847	config/config_alliance_lean_tuned.yaml	0.01	sacct
+_unnamed_lean	trillium	step3c-calibrate	1034848	config/config_alliance_lean_tuned.yaml	0.009	sacct
+_unnamed_lean	trillium	step3c-calibrate	1034853	config/config_alliance_lean_tuned.yaml	3.694	sacct
+_unnamed_lean	trillium	step4-evaluate	1039990		0.005	sacct
+fir_full_oct13	fir	prep2-models	64853066			
+fir_full_oct13	fir	step1-resolve	64853943		0.003	finish
+fir_full_oct13	fir	step2-extract	64854745		0.026	finish
+fir_full_tune	fir	prep2-models	63714763			
+fir_full_tune	fir	step1-resolve	63721016		0.004	finish
+fir_full_tune	fir	step2-extract	63721134		0.036	finish
+fir_full_tune	fir	step3b-tune	63721260	tuned_configs/fir_full_tune/config_alliance_full.yaml	0.657	finish
+fir_full_v2	fir	prep2-models	63814942			
+fir_full_v2	fir	step1-resolve	63815111		0.004	finish
+fir_full_v2	fir	step2-extract	63815319		0.029	finish
+fir_full_v2	trillium	step3-experiment	1080882		7.75	sacct
+fir_full_v2	trillium	step3-experiment	1080883		7.751	sacct
+fir_full_v2	trillium	step3-experiment	1080884		4.804	sacct
+fir_full_v2	fir	step3-experiment	64495137		7.964	lastlog
+fir_full_v2	fir	step3-experiment	64495138		7.95	lastlog
+fir_full_v2	fir	step3-experiment	64495139		7.666	finish
+fir_full_v2	fir	step3b-tune	63824169	tuned_configs/fir_full_v2/config_alliance_full.yaml	2.796	lastlog
+fir_full_v2	fir	step3b-tune	63850579	tuned_configs/fir_full_v2/config_alliance_full.yaml	7.872	lastlog
+fir_full_v2	fir	step3b-tune	63850580	tuned_configs/fir_full_v2/config_alliance_full.yaml	7.897	lastlog
+fir_full_v2	fir	step3b-tune	63850581	tuned_configs/fir_full_v2/config_alliance_full.yaml	4.682	finish
+fir_full_v2	fir	step3b-tune	64090821	tuned_configs/fir_full_v2/config_alliance_full.yaml	2.256	lastlog
+fir_full_v2	fir	step3b-tune	64111076	tuned_configs/fir_full_v2/config_alliance_full.yaml	3.684	finish
+fir_full_v2	fir	step3c-calibrate	64153360	tuned_configs/fir_full_v2/config_alliance_full_tuned.yaml	7.944	lastlog
+fir_full_v2	fir	step3c-calibrate	64153361	tuned_configs/fir_full_v2/config_alliance_full_tuned.yaml	7.988	lastlog
+fir_full_v2	fir	step3c-calibrate	64153363	tuned_configs/fir_full_v2/config_alliance_full_tuned.yaml	7.912	lastlog
+fir_full_v2	fir	step3c-calibrate	64153365	tuned_configs/fir_full_v2/config_alliance_full_tuned.yaml	5.371	finish
+fir_full_v2	fir	step4-evaluate	64719340		0.011	finish
+lstm_seeds	trillium	lstm-seeds	1078102		0.024	sacct
+nibi_full_oct13	nibi	critic-replay	24308255			
+nibi_full_oct13	nibi	critic-replay	24313232	tuned_configs/nibi_full_oct13/config_alliance_full_v3_s43_tuned.yaml	0.374	finish
+nibi_full_oct13	nibi	prep2-models	24007373			
+nibi_full_oct13	nibi	step1-resolve	24007570		0.003	finish
+nibi_full_oct13	nibi	step2-extract	24007598		0.035	finish
+nibi_full_oct13	nibi	step3-experiment	24048696		7.82	lastlog
+nibi_full_oct13	nibi	step3-experiment	24048697		7.864	lastlog
+nibi_full_oct13	nibi	step3-experiment	24048698		2.989	finish
+nibi_full_oct13	nibi	step3b-tune	24007813	tuned_configs/nibi_full_oct13/config_alliance_full_v3_s43.yaml	0.018	finish
+nibi_full_oct13	nibi	step3c-calibrate	24008005	tuned_configs/nibi_full_oct13/config_alliance_full_v3_s43_tuned.yaml	7.905	lastlog
+nibi_full_oct13	nibi	step3c-calibrate	24008006	tuned_configs/nibi_full_oct13/config_alliance_full_v3_s43_tuned.yaml	6.131	finish
+nibi_full_oct13	nibi	step4-evaluate	24125306		0.008	finish
+nibi_lean_rq2	nibi	prep2-models	23703713			
+nibi_lean_rq2	nibi	step1-resolve	23703854		0.002	finish
+nibi_lean_rq2	nibi	step2-extract	23703907		0.031	finish
+ror_full_oct13	nibi	step1-resolve	23152492		0.007	finish
+ror_full_oct13	nibi	step2-extract	23152625		0.032	finish
+ror_full_oct13	nibi	step3-experiment	23178060		7.922	lastlog
+ror_full_oct13	nibi	step3-experiment	23178061		7.948	lastlog
+ror_full_oct13	nibi	step3-experiment	23178062		1.707	finish
+ror_full_oct13	nibi	step3b-tune	23152794	tuned_configs/ror_full_oct13/config_alliance_full_v3_s44.yaml	0.036	finish
+ror_full_oct13	nibi	step3c-calibrate	23153001	tuned_configs/ror_full_oct13/config_alliance_full_v3_s44_tuned.yaml	7.834	lastlog
+ror_full_oct13	nibi	step3c-calibrate	23153002	tuned_configs/ror_full_oct13/config_alliance_full_v3_s44_tuned.yaml	3.78	finish
+ror_full_oct13	nibi	step4-evaluate	23372153		0.034	finish
+ror_lean_exp5	rorqual	lstm-seeds	22994509		0.054	finish
+ror_lean_exp5	rorqual	step1-resolve	22963918			
+ror_lean_exp5	rorqual	step1-resolve	22964101			
+ror_lean_exp5	rorqual	step1-resolve	22966109		0.003	finish
+ror_lean_exp5	rorqual	step2-extract	22966574		0.029	finish
+ror_lean_exp5	rorqual	step3-experiment	22980878		4.216	finish
+ror_lean_exp5	rorqual	step3b-tune	22967080	tuned_configs/ror_lean_exp5/config_alliance_lean_exp5.yaml	4.89	finish
+ror_lean_exp5	rorqual	step3c-calibrate	22975667	tuned_configs/ror_lean_exp5/config_alliance_lean_exp5_tuned.yaml	3.051	finish
+ror_lean_exp5	rorqual	step4-evaluate	22988945		0.034	finish
+ror_lean_fullcohort	rorqual	step3-experiment	22998972		1.799	finish
+ror_lean_fullcohort	rorqual	step3b-tune	22994401	tuned_configs/ror_lean_fullcohort/config_alliance_lean_fullcohort.yaml	0.035	finish
+ror_lean_fullcohort	rorqual	step3c-calibrate	22995033	tuned_configs/ror_lean_fullcohort/config_alliance_lean_fullcohort_tuned.yaml	1.263	finish
+ror_lean_fullcohort	rorqual	step4-evaluate	23002213		0.027	finish
+ror_lean_fullcohort	rorqual	step4-evaluate	23040843		0.007	finish
+ror_lean_rq2_exp1	rorqual	step3-experiment	22941709		2.603	finish
+ror_lean_rq2_exp1	rorqual	step3b-tune	22929247	tuned_configs/ror_lean_rq2_exp1/config_alliance_lean_rq2.yaml		
+ror_lean_rq2_exp1	rorqual	step3b-tune	22929330	tuned_configs/ror_lean_rq2_exp1/config_alliance_lean_rq2.yaml		
+ror_lean_rq2_exp1	rorqual	step3b-tune	22930375	tuned_configs/ror_lean_rq2_exp1/config_alliance_lean_rq2.yaml		
+ror_lean_rq2_exp1	rorqual	step3b-tune	22930503	tuned_configs/ror_lean_rq2_exp1/config_alliance_lean_rq2.yaml		
+ror_lean_rq2_exp1	rorqual	step3b-tune	22934133	tuned_configs/ror_lean_rq2_exp1/config_alliance_lean_rq2.yaml	0.041	finish
+ror_lean_rq2_exp1	rorqual	step3c-calibrate	22934893	tuned_configs/ror_lean_rq2_exp1/config_alliance_lean_rq2_tuned.yaml	0.007	lastlog
+ror_lean_rq2_exp1	rorqual	step3c-calibrate	22936019	tuned_configs/ror_lean_rq2_exp1/config_alliance_lean_rq2_tuned.yaml	0.007	lastlog
+ror_lean_rq2_exp1	rorqual	step3c-calibrate	22936904	tuned_configs/ror_lean_rq2_exp1/config_alliance_lean_rq2_tuned.yaml	1.888	finish
+ror_lean_rq2_exp1	rorqual	step4-evaluate	22950905		0.031	finish
+ror_lean_t0	rorqual	step3-experiment	22971159		3.53	finish
+ror_lean_t0	rorqual	step3b-tune	22963948	tuned_configs/ror_lean_t0/config_alliance_lean_t0.yaml	0.036	finish
+ror_lean_t0	rorqual	step3c-calibrate	22964646	tuned_configs/ror_lean_t0/config_alliance_lean_t0_tuned.yaml	2.482	finish
+ror_lean_t0	rorqual	step4-evaluate	22977612		0.014	finish
+ror_mc_test	rorqual	step3-experiment	23041709		0.035	finish
+ror_mc_test	rorqual	step3-experiment	23042258		0.014	finish
+ror_mc_test	nibi	step3-experiment	23821228		0.014	finish
+ror_mc_test	rorqual	step3b-tune	23040958	tuned_configs/ror_mc_test/config_test_multicluster.yaml	0.013	finish
+ror_mc_test	rorqual	step3c-calibrate	23041445	tuned_configs/ror_mc_test/config_test_multicluster_tuned.yaml	0.05	finish
+ror_mc_test	rorqual	step3c-calibrate	23041617	tuned_configs/ror_mc_test/config_test_multicluster_tuned.yaml	0.01	finish
+ror_mc_test	nibi	step3c-calibrate	23820636	tuned_configs/ror_mc_test/config_test_multicluster_tuned.yaml	0.014	finish
+ror_mc_test	rorqual	step4-evaluate	23042345		0.005	finish
+tri_full_oct13	fir	step1-resolve	1091876		0.003	sacct
+tri_full_oct13	fir	step2-extract	1091914		0.046	sacct
+tri_full_oct13	fir	step3-experiment	1095499		8.001	sacct
+tri_full_oct13	fir	step3-experiment	1095500		8.001	sacct
+tri_full_oct13	nibi	step3-experiment	24173048		1.247	finish
+tri_full_oct13	fir	step3b-tune	1091950	tuned_configs/tri_full_oct13/config_alliance_full_v3_s45.yaml	0.019	sacct
+tri_full_oct13	fir	step3c-calibrate	1092510	tuned_configs/tri_full_oct13/config_alliance_full_v3_s45_tuned.yaml	8.002	sacct
+tri_full_oct13	fir	step3c-calibrate	1092511	tuned_configs/tri_full_oct13/config_alliance_full_v3_s45_tuned.yaml	4.381	sacct
+tri_full_oct13	nibi	step4-evaluate	24179950		0.017	finish
+tri_lean_exp2	trillium	step1-resolve	1040362		0.002	sacct
+tri_lean_exp2	trillium	step2-extract	1040376		0.032	sacct
+tri_lean_exp2	trillium	step3-experiment	1044992		8.006	sacct
+tri_lean_exp2	trillium	step3-experiment	1044993		4.272	sacct
+tri_lean_exp2	trillium	step3b-tune	1040411	tuned_configs/tri_lean_exp2/config_alliance_lean.yaml	4.278	sacct
+tri_lean_exp2	trillium	step3c-calibrate	1041735	tuned_configs/tri_lean_exp2/config_alliance_lean_tuned.yaml	8.008	sacct
+tri_lean_exp2	trillium	step3c-calibrate	1041736	tuned_configs/tri_lean_exp2/config_alliance_lean_tuned.yaml	1.316	sacct
+tri_lean_exp2	trillium	step4-evaluate	1049679		0.004	sacct
+tri_lean_exp3	trillium	step1-resolve	1053615		0.002	sacct
+tri_lean_exp3.2	trillium	step1-resolve	1058429		0.002	sacct
+tri_lean_exp3.2	trillium	step2-extract	1058464		0.032	sacct
+tri_lean_exp3.2	trillium	step3b-tune	1058472	tuned_configs/tri_lean_exp3.2/config_alliance_lean.yaml	0.01	sacct
+tri_lean_exp3.2	trillium	step3b-tune	1058478	tuned_configs/tri_lean_exp3.2/config_alliance_lean.yaml	0.011	sacct
+tri_lean_exp3.2	trillium	step3b-tune	1058690	tuned_configs/tri_lean_exp3.2/config_alliance_lean.yaml	0.009	sacct
+tri_lean_exp3.2	trillium	step3b-tune	1058697	tuned_configs/tri_lean_exp3.2/config_alliance_lean.yaml	0.01	sacct
+tri_lean_exp3.2	trillium	step3b-tune	1058802	tuned_configs/tri_lean_exp3.2/config_alliance_lean.yaml	0.011	sacct
+tri_lean_exp3.2	trillium	step3b-tune	1058805	tuned_configs/tri_lean_exp3.2/config_alliance_lean.yaml	0.011	sacct
+tri_lean_exp3.2	trillium	step3b-tune	1059267	tuned_configs/tri_lean_exp3.2/config_alliance_lean.yaml	0.012	sacct
+tri_lean_exp3.2	trillium	step3b-tune	1059280	tuned_configs/tri_lean_exp3.2/config_alliance_lean.yaml	0.011	sacct
+tri_lean_exp3.4	trillium	step1-resolve	1059905		0.003	sacct
+tri_lean_exp3.4	trillium	step2-extract	1059908		0.029	sacct
+tri_lean_exp3.4	trillium	step3-experiment	1062090		8.001	sacct
+tri_lean_exp3.4	trillium	step3-experiment	1062091		4.211	sacct
+tri_lean_exp3.4	trillium	step3b-tune	1059910	tuned_configs/tri_lean_exp3.4/config_alliance_lean.yaml	5.332	sacct
+tri_lean_exp3.4	trillium	step3c-calibrate	1060705	tuned_configs/tri_lean_exp3.4/config_alliance_lean_tuned.yaml	8.008	sacct
+tri_lean_exp3.4	trillium	step3c-calibrate	1060706	tuned_configs/tri_lean_exp3.4/config_alliance_lean_tuned.yaml	1.398	sacct
+tri_lean_exp3.4	trillium	step4-evaluate	1064695		0.006	sacct
+tri_lean_exp3.4_lstm	trillium	step3-experiment	1077534		0.013	sacct
+tri_lean_exp3.4_lstm	trillium	step3b-tune	1077526	tuned_configs/tri_lean_exp3.4_lstm/config_alliance_lean_exp3.4_lstm.yaml	0.011	sacct
+tri_lean_exp3.4_lstm	trillium	step3c-calibrate	1077528	tuned_configs/tri_lean_exp3.4_lstm/config_alliance_lean_exp3.4_lstm_tuned.yaml	0.014	sacct
+tri_lean_exp3.4_lstm	trillium	step4-evaluate	1077570		0.004	sacct
+tri_lean_exp4	trillium	step1-resolve	1069567		0.002	sacct
+tri_lean_exp4	trillium	step2-extract	1069584		0.032	sacct
+tri_lean_exp4	trillium	step3-experiment	1074160		5.492	sacct
+tri_lean_exp4	trillium	step3b-tune	1069603	tuned_configs/tri_lean_exp4/config_alliance_lean_exp4.yaml	3.611	sacct
+tri_lean_exp4	trillium	step3b-tune	1071239	tuned_configs/tri_lean_exp4/config_alliance_lean_exp4.yaml	2.474	sacct
+tri_lean_exp4	trillium	step3c-calibrate	1072419	tuned_configs/tri_lean_exp4/config_alliance_lean_exp4_tuned.yaml	4.086	sacct
+tri_lean_exp4	trillium	step4-evaluate	1075727		0.004	sacct

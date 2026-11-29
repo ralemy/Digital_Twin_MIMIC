@@ -1,0 +1,197 @@
+{
+  "eq1_tokens": {
+    "a": 150,
+    "b": 140,
+    "tau_V5": 850.0,
+    "tau_V19": 2810.0
+  },
+  "eq2_weight_memory_gb": {
+    "27B": 16.2,
+    "32B": 34.0,
+    "70B": 42.0
+  },
+  "table4": [
+    {
+      "panel": "Five variables",
+      "K": 6,
+      "tau": 850,
+      "R": 118,
+      "N": 772,
+      "core_term": 9.3,
+      "predicted": 10.2,
+      "measured_calibration_plus_test": [
+        9.6,
+        7.3
+      ]
+    },
+    {
+      "panel": "Nineteen variables",
+      "K": 5,
+      "tau": 2810,
+      "R": 105,
+      "N": 772,
+      "core_term": 28.7,
+      "predicted": 31.6,
+      "measured_calibration_plus_test": [
+        32.7,
+        29.2,
+        29.6
+      ]
+    }
+  ],
+  "table5": [
+    {
+      "comparison": "Pipeline vs single model, 5 var.",
+      "pooled_file_comparison": "full_pipeline_vs_single_model_llm",
+      "delta": 0.0029,
+      "sigma_d": 0.0135,
+      "n_80": 180,
+      "power_450": 0.99,
+      "significant_replications": 3,
+      "replication_p": [
+        3.7e-05,
+        0.0012,
+        4.3e-08
+      ],
+      "power_pooled": 1.0,
+      "n_pooled": 1350,
+      "pooled_p": 3.3e-13
+    },
+    {
+      "comparison": "Similarity ablation, 5 var.",
+      "pooled_file_comparison": "full_pipeline_vs_full_pipeline_no_similarity",
+      "delta": 0.0041,
+      "sigma_d": 0.0143,
+      "n_80": 103,
+      "power_450": 1.0,
+      "significant_replications": 3,
+      "replication_p": [
+        0.00013,
+        6.4e-09,
+        5.1e-20
+      ],
+      "power_pooled": 1.0,
+      "n_pooled": 1350,
+      "pooled_p": 8e-27
+    },
+    {
+      "comparison": "Pipeline vs LSTM, 5 var.",
+      "pooled_file_comparison": "full_pipeline_vs_lstm",
+      "delta": 0.0014,
+      "sigma_d": 0.0153,
+      "n_80": 1045,
+      "power_450": 0.45,
+      "significant_replications": 0,
+      "replication_p": [
+        0.053,
+        0.16,
+        0.17
+      ],
+      "power_pooled": 0.89,
+      "n_pooled": 1350,
+      "pooled_p": 0.007
+    },
+    {
+      "comparison": "Pipeline vs single model, 19 var.",
+      "pooled_file_comparison": "full_pipeline_vs_single_model_llm",
+      "delta": 0.0013,
+      "sigma_d": 0.0086,
+      "n_80": 360,
+      "power_450": 0.88,
+      "significant_replications": 3,
+      "replication_p": [
+        0.00061,
+        0.00084,
+        3.2e-07
+      ],
+      "power_pooled": 1.0,
+      "n_pooled": 1350,
+      "pooled_p": 1.2e-11
+    }
+  ],
+  "eq5_tuning": {
+    "n_t": 128,
+    "sigma_d_range": [
+      0.012,
+      0.014
+    ],
+    "delta_min_eq5": [
+      0.0021,
+      0.0025
+    ],
+    "sigma_d_five_variable_comparisons": [
+      0.0135,
+      0.0143,
+      0.0153
+    ]
+  },
+  "constants_note": "a and b from the mean tokens per forecast on the two panels, R from the time per batch, gamma = measured GPU-hours / core term of Eq. (3); see throughput.json and gpu_hours.json for the measurements.",
+  "measured": {
+    "tokens_and_batches": {
+      "five": {
+        "replications": {
+          "L1": "tri_lean_exp3.4",
+          "L2": "tri_lean_exp4",
+          "L3": "ror_lean_exp5"
+        },
+        "primary_model_tokens_per_request_median_by_replication": [
+          749,
+          749.0,
+          749
+        ],
+        "primary_model_seconds_per_batch": {
+          "n": 20,
+          "median": 221.0,
+          "q1": 208.0,
+          "q3": 228.5,
+          "mean": 219.6
+        }
+      },
+      "nineteen": {
+        "replications": {
+          "F1": "nibi_full_oct13",
+          "F2": "ror_full_oct13",
+          "F3": "tri_full_oct13"
+        },
+        "primary_model_tokens_per_request_median_by_replication": [
+          2795,
+          2795,
+          2795.0
+        ],
+        "primary_model_seconds_per_batch": {
+          "n": 12,
+          "median": 813.5,
+          "q1": 767.2,
+          "q3": 858.8,
+          "mean": 808.8
+        }
+      }
+    },
+    "model_files": {
+      "Llama3 Med42 70B": {
+        "file_size_gb": 42.5,
+        "bits_per_weight": 4.82
+      },
+      "Qwen2.5 32B Instruct": {
+        "file_size_gb": 34.8,
+        "bits_per_weight": 8.5
+      },
+      "Baichuan M2 32B": {
+        "file_size_gb": 16.5,
+        "bits_per_weight": 4.9
+      },
+      "Medgemma-27B-Text-It": {
+        "file_size_gb": 16.5,
+        "bits_per_weight": 4.9
+      },
+      "n/a": {
+        "file_size_gb": 16.5,
+        "bits_per_weight": 4.9
+      },
+      "Meta-Llama-3-70B-Instruct": {
+        "file_size_gb": 42.5,
+        "bits_per_weight": 4.82
+      }
+    }
+  }
+}

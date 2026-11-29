@@ -69,10 +69,8 @@ Every script writes aggregates only (no stay identifiers, no per-patient values)
 
 - Comments cite the analysis plans the work followed (`nibi_analysis_plan.md`, `r2_plan.md`) by
   section. The plans are not in the repository; the code is the complete specification.
-- Commits: the experiment code is commit `864e8e1` of this repository, and this folder was added in
-  `c2b7eab`; the article cites the commit that added these notes, which follows it. `864e8e1` has the experiment code of the private development
-  history at the commit the first submission cited (`8c8ab14`), with only the dissertation chapter
-  numbers in docstrings changed.
+- Version: the articles cite this repository without a commit; the main branch holds the experiment code
+  and every article's analyses.
 - `kuo1_analyses.py` and `kuo_analyses.py` record `EXPERIMENT_COMMIT = "bc02034"` in their outputs. That
-  is the commit of the experiment's checkout on the cluster where the analyses ran, not a commit of this
-  repository. It is kept so the outputs match the run records.
+  is the commit of the experiment's checkout on the cluster where the analyses ran (a private development
+  history), not a commit of this repository. It is kept so the outputs match the run records.

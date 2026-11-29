@@ -1,0 +1,175 @@
+{
+  "table3": [
+    {
+      "row": "Pilot and early five-variable runs",
+      "runs": [
+        "_unnamed_lean"
+      ],
+      "tuning": 6.8,
+      "calibration": 10.9,
+      "test": 26.3,
+      "total": 44.0
+    },
+    {
+      "row": "Development run 1",
+      "runs": [
+        "tri_lean_exp2"
+      ],
+      "tuning": 4.3,
+      "calibration": 9.3,
+      "test": 12.3,
+      "total": 25.9
+    },
+    {
+      "row": "Five-variable replication 1 (with six-model comparison)",
+      "runs": [
+        "tri_lean_exp3.4",
+        "tri_lean_exp3.4_lstm"
+      ],
+      "tuning": 5.3,
+      "calibration": 9.4,
+      "test": 12.2,
+      "total": 26.9
+    },
+    {
+      "row": "Nineteen-variable model comparison (six models)",
+      "runs": [
+        "fir_full_v2"
+      ],
+      "tuning": 29.2,
+      "calibration": 29.2,
+      "test": 43.9,
+      "total": 102.3
+    },
+    {
+      "row": "Five-variable replication 2",
+      "runs": [
+        "tri_lean_exp4"
+      ],
+      "tuning": 6.1,
+      "calibration": 4.1,
+      "test": 5.5,
+      "total": 15.7
+    },
+    {
+      "row": "Five-variable replication 3",
+      "runs": [
+        "ror_lean_exp5"
+      ],
+      "tuning": 4.9,
+      "calibration": 3.1,
+      "test": 4.2,
+      "total": 12.2
+    },
+    {
+      "row": "Nineteen-variable replication 1",
+      "runs": [
+        "nibi_full_oct13"
+      ],
+      "tuning": 0.0,
+      "calibration": 14.0,
+      "test": 18.7,
+      "total": 32.7
+    },
+    {
+      "row": "Nineteen-variable replication 2",
+      "runs": [
+        "ror_full_oct13"
+      ],
+      "tuning": 0.0,
+      "calibration": 11.6,
+      "test": 17.6,
+      "total": 29.2
+    },
+    {
+      "row": "Nineteen-variable replication 3",
+      "runs": [
+        "tri_full_oct13"
+      ],
+      "tuning": 0.0,
+      "calibration": 12.4,
+      "test": 17.2,
+      "total": 29.6
+    },
+    {
+      "row": "Supporting: critic run",
+      "runs": [
+        "ror_lean_rq2_exp1"
+      ],
+      "tuning": 0.0,
+      "calibration": 1.9,
+      "test": 2.6,
+      "total": 4.5
+    },
+    {
+      "row": "Supporting: decoding run (temperature 0)",
+      "runs": [
+        "ror_lean_t0"
+      ],
+      "tuning": 0.0,
+      "calibration": 2.5,
+      "test": 3.5,
+      "total": 6.0
+    },
+    {
+      "row": "Supporting: five-variable panel on the nineteen-variable cohort",
+      "runs": [
+        "ror_lean_fullcohort"
+      ],
+      "tuning": 0.0,
+      "calibration": 1.3,
+      "test": 1.8,
+      "total": 3.1
+    },
+    {
+      "row": "Supporting: critic replay and LSTM seeds",
+      "runs": [],
+      "total": 0.5
+    }
+  ],
+  "all_runs_gpu_hours": 332.6,
+  "not_in_table3": {
+    "runs": [
+      "fir_full_tune",
+      "ror_mc_test",
+      "tri_lean_exp3.2"
+    ],
+    "gpu_hours": 0.9
+  },
+  "jobs_without_duration": [
+    "_misc/download-22468268",
+    "_misc/download-62882436",
+    "_misc/download-62923088",
+    "_misc/prep2-models-63682969",
+    "_misc/smoke-62882176",
+    "_unnamed_lean/download-23132176",
+    "_unnamed_lean/prep2-models-22466394",
+    "_unnamed_lean/prep2-models-22466563",
+    "_unnamed_lean/prep2-models-22468367",
+    "_unnamed_lean/prep2-models-22468511",
+    "_unnamed_lean/prep2-models-22470636",
+    "_unnamed_lean/prep2-models-22471076",
+    "_unnamed_lean/prep2-models-22475694",
+    "_unnamed_lean/prep2-models-22476157",
+    "_unnamed_lean/prep2-models-22482107",
+    "_unnamed_lean/prep2-models-22482187",
+    "_unnamed_lean/prep2-models-22487283",
+    "_unnamed_lean/prep2-models-22487674",
+    "_unnamed_lean/prep2-models-23132444",
+    "_unnamed_lean/prep2-models-23201849",
+    "_unnamed_lean/step3-experiment-23139792",
+    "fir_full_oct13/prep2-models-64853066",
+    "fir_full_tune/prep2-models-63714763",
+    "fir_full_v2/prep2-models-63814942",
+    "nibi_full_oct13/critic-replay-24308255",
+    "nibi_full_oct13/prep2-models-24007373",
+    "nibi_lean_rq2/prep2-models-23703713",
+    "ror_lean_exp5/step1-resolve-22963918",
+    "ror_lean_exp5/step1-resolve-22964101",
+    "ror_lean_rq2_exp1/step3b-tune-22929247",
+    "ror_lean_rq2_exp1/step3b-tune-22929330",
+    "ror_lean_rq2_exp1/step3b-tune-22930375",
+    "ror_lean_rq2_exp1/step3b-tune-22930503"
+  ],
+  "note": "GPU steps only (tuning, calibration, test, critic replay, LSTM seeds); one H100 per job."
+}
