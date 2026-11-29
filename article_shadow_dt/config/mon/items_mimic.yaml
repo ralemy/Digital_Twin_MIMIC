@@ -1,0 +1,77 @@
+# Monitoring study: MIMIC-IV 3.1 item definitions (docs/summary.md).
+# Item IDs were checked against icu/d_items and hosp/d_labitems on 2026-11-11.
+# Ranges are plausible ranges; raw values outside them are dropped as charting artefacts
+# (taken from the dissertation's 19-variable panel where it had one).
+#
+# Hour convention: bin h holds measurements in [intime + h, intime + h + 1).
+
+# Forecast targets (core panel); hourly mean unless `agg` says otherwise.
+core:
+  heart_rate:  {source: chart, items: [220045], range: [20, 250]}
+  resp_rate:   {source: chart, items: [220210, 224690], range: [4, 60]}
+  spo2:        {source: chart, items: [220277], range: [50, 100]}
+  map:         {source: chart, items: [220052, 220181, 225312], range: [20, 180]}
+  sbp:         {source: chart, items: [220050, 220179, 225309], range: [40, 250]}
+  temperature: {source: chart, items: [223762], f_items: [223761], range: [30, 43]}   # degrees C; F converted
+  lactate:     {source: lab, items: [50813, 52442, 53154], range: [0.1, 30]}
+
+# Context inputs (not forecast).
+context_chart:
+  dbp:        {items: [220051, 220180, 225310], range: [20, 150]}
+  fio2:       {items: [223835], range: [21, 100], agg: max}          # fractions <= 1 are scaled to %
+  peep:       {items: [220339, 224700], range: [0, 30], agg: max}
+  o2_flow:    {items: [223834], range: [0, 80], agg: max}
+  rass:       {items: [228096], range: [-5, 4], agg: min}
+  gcs_eye:    {items: [220739], range: [1, 4], agg: min}
+  gcs_verbal: {items: [223900], range: [1, 5], agg: min}
+  gcs_motor:  {items: [223901], range: [1, 6], agg: min}
+
+# Text-valued chart items, kept as the last value in each hour.
+chart_text:
+  o2_device:   [226732]
+  code_status: [223758]
+weight_items: [226512, 224639]
+
+context_lab:
+  creatinine:      {items: [50912, 52546], range: [0.1, 20]}
+  bun:             {items: [51006, 52647], range: [1, 200]}
+  sodium:          {items: [50983, 52623], range: [100, 180]}
+  potassium:       {items: [50971, 52610], range: [1.5, 9]}
+  wbc:             {items: [51301, 51755, 51756], range: [0.1, 100]}
+  platelet:        {items: [51265, 53189], range: [1, 1200]}
+  hemoglobin:      {items: [51222, 50811, 51640], range: [2, 22]}
+  bicarbonate:     {items: [50882, 50803], range: [5, 50]}
+  glucose:         {items: [50931, 50809, 52569], range: [10, 1000]}
+  bilirubin_total: {items: [50885, 53089], range: [0.1, 50]}
+  ph:              {items: [50820], range: [6.8, 7.8]}
+  pco2:            {items: [50818], range: [10, 150]}
+  po2:             {items: [50821], range: [20, 700]}
+
+# Urine output (outputevents, mL per hour); follows the MIMIC-code urine_output
+# concept: GU irrigant volume in (227488) is subtracted.
+urine_items: [226557, 226558, 226559, 226560, 226561, 226563, 226564, 226565, 226566, 226567,
+              226627, 226631, 226713, 227489]
+urine_negative_items: [227488]
+
+# Infusions (inputevents). Vasopressors and NE-equivalents: mon/phase0_counts.py.
+sedation:
+  propofol:        [222168]
+  benzodiazepine:  [221385, 221668]
+  opioid:          [221744, 225942, 221833, 225154]
+  dexmedetomidine: [225150, 229420]
+  ketamine:        [221712]
+fluids:            # mL, allocated across hours in proportion to the infusion's duration
+  crystalloid: [225158, 225828]
+  albumin:     [220862, 220864]
+
+procedures:
+  invasive_vent: [225792]
+  niv:           [225794]
+  rrt:           [225802, 225803, 225805, 225809, 225955, 225441]
+
+# O2 device text -> support level (the MIMIC-code ventilation concept, simplified)
+o2_device_levels:
+  invasive: ["Endotracheal tube", "Tracheostomy tube"]
+  niv:      ["Bipap mask", "CPAP mask"]
+  hfnc:     ["High flow nasal cannula", "High flow neb"]
+  none:     ["None"]

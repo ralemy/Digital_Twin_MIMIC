@@ -1,0 +1,33 @@
+# Monitoring study, plan v2 (section 6.5): the LLM as a direct risk assessor.
+# Used by mon/llm_risk.py (prompts, runner) and mon/llm_pilot_eval.py.
+
+pilot:
+  split: tune
+  n_patients: 300          # patients with llm_rank < n in the split (fixed random subset, drawn in mon/outcomes.py)
+  grid_step_h: 3           # decision times T = at_risk_start_h, +3, ... while at risk
+  shards: 2                # GPU tasks per arm, split by patient
+
+arms:
+  R2: {radiology: false}   # 24-h structured panel + treatments + labs
+  R3: {radiology: true}    # R2 + radiology reports finalized before T
+
+prompt:
+  lookback_h: 24
+  radiology:
+    lookback_h: 72         # reports whose storetime is within 72 h before T (and before T)
+    max_reports: 3         # most recent first
+    max_chars: 1500        # per report, from FINDINGS/IMPRESSION when present
+
+# Local Ollama only (src/llm_client.py). Med42-70B Q4_K_M is the plan's primary LLM; it is on disk.
+llm:
+  backend: ollama
+  ollama_host: http://127.0.0.1:11434     # overridden per job by DT_OLLAMA_HOST
+  model: hf.co/mradermacher/Llama3-Med42-70B-GGUF:Q4_K_M
+  alias: med42:70b
+  temperature: 0.0
+  max_tokens: 400
+  request_timeout_s: 300
+  num_ctx: 8192
+performance:
+  llm_max_concurrent_requests: 8
+  ollama_flash_attention: true

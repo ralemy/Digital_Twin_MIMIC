@@ -1,0 +1,155 @@
+# Monitoring study, phase 4: eICU-CRD 2.0 mapping to the MIMIC hourly schema (mon/eicu_extract.py).
+# Built from the aggregate dictionary survey (mon/eicu_explore.py, job 26975757, 2026-11-12).
+# Ranges match config/mon/items_mimic.yaml. Offsets are minutes from unit admission; hour bin
+# h holds [h, h+1) hours after unit admission, as in MIMIC.
+
+# Numeric vitals: (table, column) -> var. vitalPeriodic is 5-minute data; vitalAperiodic is NIBP.
+vital_periodic: {heartrate: heart_rate, respiration: resp_rate, sao2: spo2, systemicmean: map,
+                 systemicsystolic: sbp, systemicdiastolic: dbp, temperature: temperature}
+vital_aperiodic: {noninvasivemean: map, noninvasivesystolic: sbp, noninvasivediastolic: dbp}
+
+# nurseCharting: nursingchartcelltypevalname -> var (numeric values only)
+nurse_numeric:
+  "Heart Rate": heart_rate
+  "Respiratory Rate": resp_rate
+  "O2 Saturation": spo2
+  "Non-Invasive BP Mean": map
+  "Non-Invasive BP Systolic": sbp
+  "Non-Invasive BP Diastolic": dbp
+  "Invasive BP Mean": map
+  "Invasive BP Systolic": sbp
+  "Invasive BP Diastolic": dbp
+  "Temperature (C)": temperature
+  "Eyes": gcs_eye
+  "Verbal": gcs_verbal
+  "Motor": gcs_motor
+# RASS: the "RASS" cell, or a "Sedation Score" charted at the same time as "Sedation Scale" = RASS.
+rass_labels: ["RASS"]
+
+# respiratoryCharting: respchartvaluelabel -> var
+resp_numeric:
+  "FiO2": fio2
+  "FIO2 (%)": fio2
+  "O2 Percentage": fio2
+  "Set Fraction of Inspired Oxygen (FIO2)": fio2
+  "PEEP": peep
+  "PEEP/CPAP": peep
+  "LPM O2": o2_flow
+  "Oxygen Flow Rate": o2_flow
+# Labels that mean an invasive ventilator is running (settings or measurements from a ventilator).
+resp_vent_labels: ["Vent Rate", "Tidal Volume (set)", "TV/kg IBW", "Pressure Control", "Plateau Pressure",
+                   "Peak Insp. Pressure", "Exhaled TV (machine)", "Mean Airway Pressure"]
+
+# lab: labname -> var
+labs:
+  "lactate": lactate
+  "creatinine": creatinine
+  "BUN": bun
+  "sodium": sodium
+  "potassium": potassium
+  "WBC x 1000": wbc
+  "platelets x 1000": platelet
+  "Hgb": hemoglobin
+  "bicarbonate": bicarbonate
+  "HCO3": bicarbonate
+  "glucose": glucose
+  "bedside glucose": glucose
+  "total bilirubin": bilirubin_total
+  "pH": ph
+  "paCO2": pco2
+  "paO2": po2
+
+ranges:
+  heart_rate: [20, 250]
+  resp_rate: [4, 60]
+  spo2: [50, 100]
+  map: [20, 180]
+  sbp: [40, 250]
+  temperature: [30, 43]
+  lactate: [0.1, 30]
+  dbp: [20, 150]
+  fio2: [21, 100]
+  peep: [0, 30]
+  o2_flow: [0, 80]
+  rass: [-5, 4]
+  gcs_eye: [1, 4]
+  gcs_verbal: [1, 5]
+  gcs_motor: [1, 6]
+  creatinine: [0.1, 20]
+  bun: [1, 200]
+  sodium: [100, 180]
+  potassium: [1.5, 9]
+  wbc: [0.1, 100]
+  platelet: [1, 1200]
+  hemoglobin: [2, 22]
+  bicarbonate: [5, 50]
+  glucose: [10, 1000]
+  bilirubin_total: [0.1, 50]
+  ph: [6.8, 7.8]
+  pco2: [10, 150]
+  po2: [20, 700]
+agg_max: [fio2, peep, o2_flow]
+agg_min: [rass, gcs_eye, gcs_verbal, gcs_motor]
+
+# O2 device text (nurseCharting "O2 Admin Device", respiratoryCharting "O2 Device" /
+# "Oxygen Delivery Method") -> support level, by case-insensitive regex, first match wins.
+o2_device_labels_nurse: ["O2 Admin Device"]
+o2_device_labels_resp: ["O2 Device", "Oxygen Delivery Method", "Respiratory Device"]
+o2_device_levels:   # order matters
+  - [invasive, "^vent(ed|ilator)?$|ventilator|^mv$|endotracheal|^ett|mechanical vent"]   # not "venturi mask"
+  - [niv, "bipap|bi-pap|cpap|^niv|non-invasive|nippv"]
+  - [hfnc, "high ?flow|hi ?flow|hfnc|hhfnc|optiflow|^nch"]
+  - [none, "room ?air|^r/?a$|^none"]
+  - [o2, "."]
+
+# Infusions (infusionDrug.drugname, case-insensitive regex -> drug). First match wins, so
+# norepinephrine precedes epinephrine.
+vasopressors:
+  - [norepinephrine, "norepi|levophed|noradrenaline"]
+  - [epinephrine, "epinephrine|adrenalin"]
+  - [phenylephrine, "phenylephrine|neosynephrine|neo-synephrine"]
+  - [dopamine, "dopamine"]
+  - [vasopressin, "vasopressin|pitressin"]
+sedation:
+  - [propofol, "propofol|diprivan"]
+  - [benzodiazepine, "midazolam|versed|lorazepam|ativan"]
+  - [opioid, "fentanyl|morphine|hydromorphone|dilaudid|remifentanil|sufentanil"]
+  - [dexmedetomidine, "dexmed|dexmet|precedex"]
+  - [ketamine, "ketamine"]
+# Standard concentrations for rows charted in ml/hr when the drug name gives none
+# (the most common premixes in the survey; e.g. "Norepinephrine STD 4 mg Dextrose 5% 250 ml").
+# Units: mcg/mL, except vasopressin in units/mL.
+std_concentration:
+  norepinephrine: 16
+  epinephrine: 16
+  phenylephrine: 80
+  dopamine: 1600
+  vasopressin: 0.4
+max_hold_h: 6        # a charted rate holds until the next row for that drug, at most this long
+                     # (= the 6-h "new start" look-back; chosen before any model was scored)
+
+# intakeOutput (cellvaluenumeric, mL at the charted offset)
+urine_regex: "urine|foley|void|urinary catheter|external urinary"
+urine_exclude_regex: "count|occurrence|stool|specific gravity"
+crystalloid_regex: "(^|[^a-z])(ns|nss|lr|saline|ringer|crystalloid|d5ns|d5 ?lr|d5 ?1/2|1/2 ?ns|0\\.45|0\\.9)"
+crystalloid_exclude_regex: "flush|kvo|insulin|heparin|milrinone|blood|hypertonic|3%"
+albumin_regex: "albumin"
+rrt_io_regex: "crrt|cvvh|dialys|ultrafiltrat"
+
+# treatment.treatmentstring (case-insensitive regex)
+treatment_vent_regex: "mechanical ventilation"
+treatment_vent_exclude_regex: "non-invasive|weaning"
+treatment_niv_regex: "non-invasive ventilation|cpap/peep therapy"
+treatment_rrt_regex: "\\|dialysis\\|(hemodialysis|c v v h|peritoneal|sled|ultrafiltration)|treatment of hyperkalemia\\|dialysis|drug removal measures\\|hemodialysis"
+vent_merge_gap_h: 24     # charted ventilation hours form one interval unless the gap exceeds this,
+                         # or a non-invasive device (none/O2/HFNC/NIV) is charted in between
+rrt_merge_gap_h: 24
+niv_merge_gap_h: 4
+
+# ESRD (RRT in these patients is not an event): diagnosis ICD codes and past history
+esrd_icd_regex: "585\\.6|N18\\.6|V45\\.11|Z99\\.2"
+esrd_history_regex: "dialysis"
+
+# Static covariates
+emergency_sources_exclude: ["Operating Room", "Recovery Room", "PACU"]   # others -> URGENT (approximation)
+comfort_values: ["Comfort measures only"]

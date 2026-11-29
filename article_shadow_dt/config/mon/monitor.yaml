@@ -1,0 +1,78 @@
+# Monitoring study: monitor, detector and evaluation settings (docs/summary.md).
+#
+# Time convention: hour bin b covers [b, b+1) h after ICU admission. A forecast
+# origin or decision time t uses bins < t only. The lead-1 forecast from origin
+# t is for bin t; its residual is known, and can raise an alert, at time t + 1.
+
+core_vars: [heart_rate, resp_rate, spo2, map, sbp, temperature, lactate]
+horizon_h: 6
+lookback_h: 24
+first_origin_h: 24
+at_risk_start_h: 25          # first decision time at which any detector may alert
+
+# Feature engineering (mon/origins.py)
+features:
+  core_windows: [3, 6, 24]
+  delta_h: 6
+  context_numeric: [dbp, fio2, peep, o2_flow, rass, gcs_eye, gcs_verbal, gcs_motor,
+                    creatinine, bun, sodium, potassium, wbc, platelet, hemoglobin,
+                    bicarbonate, glucose, bilirubin_total, ph, pco2, po2]
+  treatments_now: [ne_eq_dose, o2_support, sed_propofol, sed_benzodiazepine, sed_opioid,
+                   sed_dexmedetomidine, sed_ketamine, proc_invasive_vent, proc_niv, proc_rrt]
+  treatments_sum6: [fluid_crystalloid_ml, fluid_albumin_ml, urine_ml, ne_eq_dose]
+
+# Adverse direction of a residual, per variable: high, low or both.
+# extreme_low / extreme_high: an observed value beyond it counts as a 99% exceedance.
+adverse:
+  heart_rate:  {direction: high, extreme_low: 40}
+  resp_rate:   {direction: high}
+  spo2:        {direction: low}
+  map:         {direction: low}
+  sbp:         {direction: low}
+  temperature: {direction: both}
+  lactate:     {direction: high}
+
+# Prediction intervals (split conformal on the calibration split).
+# method: global (one width per variable and lead) or normalized (residual
+# divided by the patient's recent variability, std over 24 h, floored at the
+# calibration split's 10th percentile).
+intervals:
+  method: normalized
+  levels: [0.90, 0.99]
+
+# Residual detector (mon/residuals.py)
+residual:
+  cusum_k_grid: [0.0, 0.25, 0.5, 1.0, 2.0]    # drift allowance, chosen on the tune split
+  # Which forecast each observation is compared with: lead 1 (the original definition), 3 or 6
+  # hours earlier, or all of them ("multi"). The primary variant per forecaster
+  # is the one with the best tune-split sensitivity at the primary budget.
+  lead_variants: ["1", "3", "6", "multi"]
+  stable_exclude_h: 12     # gbm_stable: training origins whose horizon reaches within 12 h of an event are dropped
+  window_h: 3
+  tiers:
+    warning: {exc90_in_window: 1}
+    error:   {exc90_in_window: 3, vars90_same_hour: 2, exc99_in_window: 1}   # any of these
+    alert:   {exc99_in_window: 2, cusum: auto}                                # cusum threshold set by the budget
+
+# Comparators (mon/comparators.py): last observation carried forward limits, hours
+locf_h: {vitals: 4, gcs: 12, lactate: 24}
+thresholds:      # one point each; lactate > 4 scores 2
+  map_lt: 65
+  spo2_lt: 90
+  hr_gt: 130
+  hr_lt: 40
+  rr_gt: 30
+  lactate_gt: [2, 4]
+trends:          # over the previous 3 h
+  map_fall_pct: 20
+  rr_rise: 6
+  lactate_rise: 1.0     # vs the previous lactate within 24 h
+
+# Evaluation (mon/evaluate.py)
+evaluation:
+  event_window_h: 6           # an alert detects an event if it fires within 6 h before it
+  lead_lookback_h: 24         # earliest alert within 24 h before the event, for lead time
+  refractory_h: 6             # no repeat alert for the same patient within 6 h
+  budgets_per_patient_day: [0.25, 0.5, 1.0, 2.0]   # matched-budget comparisons
+  primary_budget: 0.5
+  bootstrap: {resamples: 2000, seed: 42}

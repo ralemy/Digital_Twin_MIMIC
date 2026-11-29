@@ -1,0 +1,164 @@
+# Monitoring study, phase 4b: HiRID 1.1.1 mapping to the MIMIC hourly schema (mon/hirid_extract.py).
+# Built from the aggregate survey (mon/hirid_explore.py, job 28973402, 2026-11-28) and the HiRID
+# documentation (hirid.intensivecare.ai, "Structure of the published data": observation status bit 2 =
+# invalidated; pharma recordstatus bits 2 = invalidated, 4 = start, 8 = record, 32 = notified but not
+# administered, 256 = stop; discharge_status = ICU discharge status). Ranges match items_mimic.yaml.
+# Times are hours from general_table.admissiontime; hour bin h holds [h, h+1), as in MIMIC.
+
+# Numeric observations: variableid -> [var, factor to the MIMIC unit]
+observations:
+  200: [heart_rate, 1]
+  300: [resp_rate, 1]            # monitor
+  310: [resp_rate, 1]            # ventilator-measured (MIMIC 224690 "RR total"); 5685 not used (implausible values)
+  4000: [spo2, 1]
+  8280: [spo2, 1]
+  110: [map, 1]                  # invasive
+  610: [map, 1]                  # non-invasive
+  100: [sbp, 1]
+  600: [sbp, 1]
+  120: [dbp, 1]
+  620: [dbp, 1]
+  410: [temperature, 1]          # core
+  400: [temperature, 1]          # axillary
+  7100: [temperature, 1]         # rectal
+  24000524: [lactate, 1]         # arterial, mmol/L
+  24000732: [lactate, 1]         # venous
+  24000485: [lactate, 1]
+  2010: [fio2, 1]                # %
+  2600: [peep, 1]                # set
+  2610: [peep, 1]                # measured
+  15001555: [o2_flow, 1]         # mask, l/min (numeric)
+  15001565: [rass, 1]
+  10000300: [gcs_eye, 1]         # codes equal the subscores
+  10000100: [gcs_verbal, 1]
+  10000200: [gcs_motor, 1]
+  20000600: [creatinine, 0.011312]     # umol/L -> mg/dL (/88.4)
+  20004100: [bun, 2.8]                 # urea mmol/L -> BUN mg/dL
+  20000400: [sodium, 1]
+  24000835: [sodium, 1]
+  24000866: [sodium, 1]
+  20000500: [potassium, 1]
+  24000833: [potassium, 1]
+  24000867: [potassium, 1]
+  20000700: [wbc, 1]                   # G/l = K/uL
+  20000110: [platelet, 1]              # G/l = K/uL
+  20000900: [hemoglobin, 0.1]          # g/L -> g/dL
+  24000548: [hemoglobin, 0.1]
+  24000836: [hemoglobin, 0.1]
+  20004200: [bicarbonate, 1]
+  24000585: [glucose, 18.016]          # mmol/L -> mg/dL
+  20005110: [glucose, 18.016]
+  24000523: [glucose, 18.016]
+  20004300: [bilirubin_total, 0.058480]  # umol/L -> mg/dL (/17.1)
+  20000300: [ph, 1]
+  20001200: [pco2, 1]
+  20000200: [po2, 1]
+
+# Nasal-cannula O2 (15001525) is categorical: code -> l/min from ordinal_vars_ref.csv. "2 x N"
+# codes (both nostrils, unclear total) are left missing.
+o2_nasal_variable: 15001525
+
+ranges:
+  heart_rate: [20, 250]
+  resp_rate: [4, 60]
+  spo2: [50, 100]
+  map: [20, 180]
+  sbp: [40, 250]
+  temperature: [30, 43]
+  lactate: [0.1, 30]
+  dbp: [20, 150]
+  fio2: [21, 100]
+  peep: [0, 30]
+  o2_flow: [0, 80]
+  rass: [-5, 4]
+  gcs_eye: [1, 4]
+  gcs_verbal: [1, 5]
+  gcs_motor: [1, 6]
+  creatinine: [0.1, 20]
+  bun: [1, 200]
+  sodium: [100, 180]
+  potassium: [1.5, 9]
+  wbc: [0.1, 100]
+  platelet: [1, 1200]
+  hemoglobin: [2, 22]
+  bicarbonate: [5, 50]
+  glucose: [10, 1000]
+  bilirubin_total: [0.1, 50]
+  ph: [6.8, 7.8]
+  pco2: [10, 150]
+  po2: [20, 700]
+agg_max: [fio2, peep, o2_flow]
+agg_min: [rass, gcs_eye, gcs_verbal, gcs_motor]
+
+# End of stay: HiRID has no discharge time. The stay ends at the last charted value of these
+# continuously monitored variables (heart rate, SpO2, arterial and non-invasive MAP).
+los_variables: [200, 4000, 110, 610]
+weight_variable: 10000400          # first charted body weight, kg
+
+# Ventilation from ventilator mode (3845) and airway code (15001552, carried forward).
+vent_mode_variable: 3845
+vent_mode_invasive: [2, 3, 4, 5, 6, 8, 11, 15]   # DGV, CMV, Druckreg. Vol.Kontr., Volumenunterstuetzung,
+                                                  # SIMV(CMV)+DU, DU/ST, Bi-Vent, NAVA
+vent_mode_niv: [12, 13, 14]                       # NIV DGV, NIV DU, Nasal CPAP
+vent_mode_standby: [1]
+airway_variable: 15001552
+airway_noninvasive: [3, 4]                        # Maske, Helm: an "invasive" mode on a mask counts as NIV
+vent_merge_gap_h: 2      # the mode is charted every few minutes while connected (survey: ~6.7M rows),
+                         # so a gap of > 2 h, or a stand-by/O2-only hour in between, ends an interval
+niv_merge_gap_h: 4
+
+# RRT: observation 10002508 "Haemofiltration" (1 = Ja). Charted a few times a day, so the eICU gap applies.
+rrt_variable: 10002508
+rrt_merge_gap_h: 24
+
+# Vasopressor infusions (pharma_records). givendose is the amount given since the previous record of
+# the same infusionid; rate = givendose / elapsed time. Boluses (1000658, 1000655, 1000750, 71) excluded.
+vasopressors:
+  norepinephrine: [1000656, 1000657, 1000462]     # ug
+  epinephrine: [1000649, 1000650]                 # ug
+  vasopressin: [113, 112]                         # U (112 is charted as an infusion in some stays)
+# Sedation infusions (routes ending in "-inf" only, as MIMIC uses rate rows)
+sedation:
+  propofol: [208, 1001050]
+  benzodiazepine: [252, 442]
+  opioid: [1000741, 1000659, 1000705]
+  dexmedetomidine: [1000847, 1001049]
+  ketamine: [1000400]
+max_hold_h: 6            # one record's dose spreads back over at most this long (as eICU)
+pharma_exclude_bits: [2, 32]   # invalidated; notified but not administered
+
+# Fluids: cumulative observations; the hourly volume is the increase of the cumulative value in the hour.
+crystalloid_cumulative: 30005075   # "Infusion of saline solution cumulative"
+colloid_cumulative: 30005080       # all colloids; stands in for MIMIC albumin (approximation)
+urine_variable: 10020000           # "Hourly urine volume", ml
+
+# Admission type proxy (no admission type in HiRID): surgical APACHE group = ELECTIVE, else URGENT
+# (as eICU's operating-room source). APACHE group table: HiRID "APACHE Group mapping" sheet.
+apache_ii_variable: 9990002
+apache_iv_variable: 9990004
+apache_surgical: [107, 108, 109, 110, 111, 112, 113, 114, 199, 200, 201, 202, 203, 204, 205]
+
+# Additional HiRID outcome: circulatory failure (Hyland et al., Nat Med 2020;26:364-373), as committed in
+# the HiRID access application. On a 5-minute grid: lactate >= 2 mmol/L AND (MAP <= 65 mmHg OR any
+# vasoactive/inotropic infusion running), in at least 2/3 of a 45-minute window (6 of 9 bins).
+# Event: first window end in (24 h, end] with no circulatory-failure state in the previous 6 h (the
+# "new" look-back of the composite). Operational choices (ours; Hyland's code is not public in this form):
+# lactate carried forward at most 6 h; MAP = median of the 5-min bin, carried forward at most 15 min.
+circ:
+  bin_min: 5
+  window_bins: 9
+  min_bins: 6
+  lactate_variables: [24000524, 24000732, 24000485]
+  lactate_threshold: 2.0
+  lactate_hold_h: 6
+  map_variables: [110, 610]
+  map_threshold: 65
+  map_hold_min: 15
+  vasoactive:                 # pharma ids; infusions only (routes ending "-inf")
+    norepinephrine: [1000656, 1000657, 1000462]
+    epinephrine: [1000649, 1000650]
+    vasopressin: [113, 112]
+    dobutamine: [426]
+    milrinone: [1000441]
+    levosimendan: [1000606]
+    theophylline: [1000706]

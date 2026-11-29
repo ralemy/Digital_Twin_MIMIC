@@ -1,0 +1,36 @@
+# Monitoring study, plan v3 part 4 (exploratory): one more LLM iteration on the same pilot patients.
+# Same as llm_risk.yaml (plan v2), except the arms.
+# Used by mon/llm_risk.py (prompts, runner) and mon/llm_pilot_eval.py.
+
+pilot:
+  split: tune
+  n_patients: 300          # patients with llm_rank < n in the split (fixed random subset, drawn in mon/outcomes.py)
+  grid_step_h: 3           # decision times T = at_risk_start_h, +3, ... while at risk
+  shards: 2                # GPU tasks per arm, split by patient
+
+arms:
+  R2:  {radiology: false, reuse: true}               # the v2 pilot answers (not re-run; for comparison)
+  R2L: {radiology: false, logprobs: true}            # R2's prompt; score = expected risk_percent from token log probabilities
+  R2E: {radiology: false, logprobs: true, ews: true} # R2L + the frozen EWS's calibrated risk in the prompt
+
+prompt:
+  lookback_h: 24
+  radiology:
+    lookback_h: 72         # reports whose storetime is within 72 h before T (and before T)
+    max_reports: 3         # most recent first
+    max_chars: 1500        # per report, from FINDINGS/IMPRESSION when present
+
+# Local Ollama only (src/llm_client.py). Med42-70B Q4_K_M is the plan's primary LLM; it is on disk.
+llm:
+  backend: ollama
+  ollama_host: http://127.0.0.1:11434     # overridden per job by DT_OLLAMA_HOST
+  model: hf.co/mradermacher/Llama3-Med42-70B-GGUF:Q4_K_M
+  alias: med42:70b
+  temperature: 0.0
+  max_tokens: 400
+  request_timeout_s: 300
+  num_ctx: 8192
+  top_logprobs: 20
+performance:
+  llm_max_concurrent_requests: 8
+  ollama_flash_attention: true
