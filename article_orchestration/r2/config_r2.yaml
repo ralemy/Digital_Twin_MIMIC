@@ -1,0 +1,63 @@
+# R2: deep forecasting baselines (N-BEATS, PatchTST, TiDE, TFT) under the protocol of the
+# existing learned baselines (article_orchestration/r2/r2_plan.md). Paths come from environment variables:
+#   R2_DATA  folder with the exported inputs <rep>.npz (patient-level; Alliance clusters only)
+#   R2_OUT   folder for tuning records, forecasts and run records
+# Fixed in advance; do not edit after tuning has started.
+
+replications:
+  five:
+    L1: tri_lean_exp3.4/trillium
+    L2: tri_lean_exp4/trillium
+    L3: ror_lean_exp5/rorqual
+  nineteen:
+    F1: nibi_full_oct13/nibi
+    F2: ror_full_oct13/nibi
+    F3: tri_full_oct13/nibi
+
+archive: $SCRATCH/output                # run archive of the experiment, read only
+exp1_src: src                           # experiment code, relative to the repo root
+
+models: [nbeats, patchtst, tide, tft]     # run order within a replication: TFT last
+
+# Validation split of the experiment (tune.validation_subsets): 128 tuning, rest calibration.
+n_tune_patients: 128
+split_seed: 42
+
+seeds:
+  primary: 42                              # baselines.lstm_seed of every run
+  spread: [43, 44, 45, 46]
+
+interval_width_pct: 90                    # alpha = 1 - 90/100 as exp1/src/calibrate.py; conformal factor per variable
+adopt_threshold: 0.002                     # thesis 4.12.2
+batch_size: 128                            # fixed for every fit (series per optimizer step)
+
+# Incumbent = first value of each setting. Rounds run in this order; each round varies only its
+# own settings (full factorial within the round) against the incumbent.
+search:
+  nbeats:
+    defaults: {target: level, loss: mae, hidden: 256, stacks: generic, max_steps: 500, lr: 1.0e-3, exog: false}
+    rounds:
+      - {name: target_loss, grid: {target: [level, change], loss: [mae, mse]}}
+      - {name: capacity, grid: {hidden: [256, 512], stacks: [generic, interpretable]}}
+      - {name: training, grid: {max_steps: [500, 1000, 2000], lr: [1.0e-3, 3.0e-4]}}
+      - {name: exog, grid: {exog: [false, true]}}
+  patchtst:
+    defaults: {target: level, loss: mae, patch_len: 4, hidden: 64, max_steps: 500, lr: 1.0e-3}
+    rounds:
+      - {name: target_loss, grid: {target: [level, change], loss: [mae, mse]}}
+      - {name: capacity, grid: {patch_len: [4, 8], hidden: [64, 128]}}
+      - {name: training, grid: {max_steps: [500, 1000, 2000], lr: [1.0e-3, 3.0e-4]}}
+  tide:
+    defaults: {target: level, loss: mae, hidden: 128, decoder_dim: 8, max_steps: 500, lr: 1.0e-3, exog: false}
+    rounds:
+      - {name: target_loss, grid: {target: [level, change], loss: [mae, mse]}}
+      - {name: capacity, grid: {hidden: [128, 256], decoder_dim: [8, 16]}}
+      - {name: training, grid: {max_steps: [500, 1000, 2000], lr: [1.0e-3, 3.0e-4]}}
+      - {name: exog, grid: {exog: [false, true]}}
+  tft:
+    defaults: {target: level, loss: mae, hidden: 64, heads: 4, dropout: 0.1, max_steps: 500, lr: 1.0e-3, exog: false}
+    rounds:
+      - {name: target_loss, grid: {target: [level, change], loss: [mae, mse]}}
+      - {name: capacity, grid: {hidden: [64, 128], dropout: [0.1, 0.2]}}
+      - {name: training, grid: {max_steps: [500, 1000, 2000], lr: [1.0e-3, 3.0e-4]}}
+      - {name: exog, grid: {exog: [false, true]}}

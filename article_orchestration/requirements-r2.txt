@@ -1,0 +1,6 @@
+# R2 (article_orchestration/r2): install from the Alliance wheelhouse after `module load StdEnv/2023 python/3.11`:
+#   pip install --no-index -r article_orchestration/requirements-r2.txt
+torch==2.14.1+computecanada
+numpy==2.4.2+computecanada
+scipy==1.17.1+computecanada
+pyyaml==6.0.3+computecanada
